@@ -324,6 +324,72 @@
             background: #FFD4B3;
             border-radius: 10px;
         }
+
+        /* Bottom Navigation */
+        .bottom-nav {
+            display: flex;
+            justify-content: space-around;
+            background: white;
+            border-radius: 25px;
+            padding: 12px 8px;
+            box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.08);
+            margin-top: 20px;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            padding: 8px 16px;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .nav-item.active {
+            background: #FFF5EB;
+        }
+
+        .nav-icon {
+            font-size: 22px;
+            filter: grayscale(100%);
+            opacity: 0.5;
+            transition: all 0.3s ease;
+        }
+
+        .nav-item.active .nav-icon {
+            filter: grayscale(0%);
+            opacity: 1;
+        }
+
+        .nav-label {
+            font-size: 11px;
+            color: #B8956A;
+            font-weight: 500;
+        }
+
+        .nav-item.active .nav-label {
+            color: #FF8A3D;
+            font-weight: 600;
+        }
+
+        /* Page transitions */
+        body {
+            animation: fadeIn 0.4s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
     </style>
 </head>
 <body>
@@ -414,6 +480,22 @@
                 <span>🚪</span>
                 Cerrar sesión
             </button>
+        </div>
+
+        <!-- Bottom Navigation -->
+        <div class="bottom-nav">
+            <a href="mockup-7-recordatorios.html" class="nav-item">
+                <div class="nav-icon">🔔</div>
+                <div class="nav-label">Recordatorios</div>
+            </a>
+            <a href="mockup-4-recursos.html" class="nav-item">
+                <div class="nav-icon">📚</div>
+                <div class="nav-label">Recursos</div>
+            </a>
+            <a href="mockup-8-perfil.html" class="nav-item active">
+                <div class="nav-icon">👤</div>
+                <div class="nav-label">Perfil</div>
+            </a>
         </div>
     </div>
 </body>
