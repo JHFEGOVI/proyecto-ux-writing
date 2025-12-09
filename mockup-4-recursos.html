@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mockup 4 - Recursos</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #FFF5E6 0%, #FFE8CC 100%);
+            padding: 20px;
+        }
+
+        .phone-frame {
+            width: 375px;
+            height: 812px;
+            background: linear-gradient(180deg, #FFF5EB 0%, #FFFFFF 100%);
+            border-radius: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+            display: flex;
+            flex-direction: column;
+            padding: 50px 20px 20px;
+            position: relative;
+            overflow-y: auto;
+        }
+
+        /* Header */
+        .header {
+            padding: 0 10px 20px;
+        }
+
+        .back-button {
+            width: 36px;
+            height: 36px;
+            background: white;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+            font-size: 18px;
+        }
+
+        .page-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: #2C1810;
+            margin-bottom: 6px;
+        }
+
+        .page-subtitle {
+            font-size: 14px;
+            color: #B8956A;
+        }
+
+        /* Content */
+        .content {
+            flex-grow: 1;
+            padding: 10px;
+        }
+
+        /* Resource Cards */
+        .resource-card {
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 14px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .resource-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+        }
+
+        .resource-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            flex-shrink: 0;
+        }
+
+        .icon-orange {
+            background: linear-gradient(135deg, #FFF0E0 0%, #FFE8D6 100%);
+        }
+
+        .icon-yellow {
+            background: linear-gradient(135deg, #FFF9E6 0%, #FFF0CC 100%);
+        }
+
+        .icon-pink {
+            background: linear-gradient(135deg, #FFE8F0 0%, #FFD6E8 100%);
+        }
+
+        .icon-blue {
+            background: linear-gradient(135deg, #E8F4FF 0%, #D6EBFF 100%);
+        }
+
+        .resource-content {
+            flex-grow: 1;
+        }
+
+        .resource-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #2C1810;
+            margin-bottom: 4px;
+        }
+
+        .resource-description {
+            font-size: 13px;
+            color: #B8956A;
+            line-height: 1.4;
+        }
+
+        .resource-arrow {
+            font-size: 18px;
+            color: #D4C4B0;
+        }
+
+        /* Section Title */
+        .section-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #2C1810;
+            margin: 24px 10px 12px;
+        }
+
+        /* Quick Access Grid */
+        .quick-access-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .quick-card {
+            background: white;
+            border-radius: 16px;
+            padding: 20px 16px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .quick-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .quick-icon {
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+
+        .quick-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #2C1810;
+            margin-bottom: 4px;
+        }
+
+        .quick-subtitle {
+            font-size: 11px;
+            color: #B8956A;
+        }
+
+        /* Responsive */
+        @media (max-width: 400px) {
+            .phone-frame {
+                width: 100%;
+                height: 100vh;
+                border-radius: 0;
+            }
+        }
+
+        /* Custom scrollbar */
+        .phone-frame::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .phone-frame::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .phone-frame::-webkit-scrollbar-thumb {
+            background: #FFD4B3;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="phone-frame">
+        <!-- Header -->
+        <div class="header">
+            <div class="back-button">←</div>
+            <h1 class="page-title">Recursos para tu primer semestre</h1>
+            <p class="page-subtitle">Todo lo que necesitas en un solo lugar</p>
+        </div>
+
+        <!-- Content -->
+        <div class="content">
+            <!-- Main Resource Cards -->
+            <a href="#" class="resource-card">
+                <div class="resource-icon icon-orange">📅</div>
+                <div class="resource-content">
+                    <div class="resource-title">Horarios y aulas</div>
+                    <div class="resource-description">Consulta tu horario de clases y ubicaciones</div>
+                </div>
+                <div class="resource-arrow">›</div>
+            </a>
+
+            <a href="#" class="resource-card">
+                <div class="resource-icon icon-yellow">💻</div>
+                <div class="resource-content">
+                    <div class="resource-title">Plataformas académicas</div>
+                    <div class="resource-description">Accede a campus virtual y bibliotecas</div>
+                </div>
+                <div class="resource-arrow">›</div>
+            </a>
+
+            <a href="#" class="resource-card">
+                <div class="resource-icon icon-pink">❤️</div>
+                <div class="resource-content">
+                    <div class="resource-title">Servicios de apoyo</div>
+                    <div class="resource-description">Tutorías, bienestar y asesoría psicológica</div>
+                </div>
+                <div class="resource-arrow">›</div>
+            </a>
+
+            <a href="#" class="resource-card">
+                <div class="resource-icon icon-blue">❓</div>
+                <div class="resource-content">
+                    <div class="resource-title">Preguntas frecuentes</div>
+                    <div class="resource-description">Respuestas rápidas para estudiantes nuevos</div>
+                </div>
+                <div class="resource-arrow">›</div>
+            </a>
+
+            <!-- Section Title -->
+            <div class="section-title">Acceso rápido</div>
+
+            <!-- Quick Access Grid -->
+            <div class="quick-access-grid">
+                <a href="#" class="quick-card">
+                    <div class="quick-icon">📚</div>
+                    <div class="quick-title">Biblioteca</div>
+                    <div class="quick-subtitle">Virtual y física</div>
+                </a>
+
+                <a href="#" class="quick-card">
+                    <div class="quick-icon">🗺️</div>
+                    <div class="quick-title">Mapa campus</div>
+                    <div class="quick-subtitle">Encuentra edificios</div>
+                </a>
+
+                <a href="#" class="quick-card">
+                    <div class="quick-icon">📞</div>
+                    <div class="quick-title">Contactos</div>
+                    <div class="quick-subtitle">Números útiles</div>
+                </a>
+
+                <a href="#" class="quick-card">
+                    <div class="quick-icon">💬</div>
+                    <div class="quick-title">Chat soporte</div>
+                    <div class="quick-subtitle">Ayuda en línea</div>
+                </a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

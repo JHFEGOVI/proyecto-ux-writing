@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mockup 8 - Perfil</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #FFF5E6 0%, #FFE8CC 100%);
+            padding: 20px;
+        }
+
+        .phone-frame {
+            width: 375px;
+            height: 812px;
+            background: linear-gradient(180deg, #FFF5EB 0%, #FFFFFF 100%);
+            border-radius: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+            display: flex;
+            flex-direction: column;
+            padding: 50px 20px 20px;
+            position: relative;
+            overflow-y: auto;
+        }
+
+        /* Header */
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 10px 30px;
+            position: relative;
+        }
+
+        .back-button {
+            position: absolute;
+            left: 10px;
+            width: 36px;
+            height: 36px;
+            background: white;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            font-size: 18px;
+        }
+
+        .page-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #2C1810;
+        }
+
+        /* Profile Section */
+        .profile-section {
+            background: white;
+            border-radius: 24px;
+            padding: 30px 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+            text-align: center;
+        }
+
+        .avatar-container {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 16px;
+        }
+
+        .avatar {
+            width: 90px;
+            height: 90px;
+            background: linear-gradient(135deg, #FF8A3D 0%, #FF6040 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 36px;
+            font-weight: 700;
+            box-shadow: 0 8px 24px rgba(255, 138, 61, 0.3);
+        }
+
+        .avatar-edit {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 32px;
+            height: 32px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            font-size: 16px;
+        }
+
+        .profile-name {
+            font-size: 22px;
+            font-weight: 700;
+            color: #2C1810;
+            margin-bottom: 4px;
+        }
+
+        .profile-role {
+            font-size: 14px;
+            color: #B8956A;
+        }
+
+        /* Form Section */
+        .form-section {
+            background: white;
+            border-radius: 20px;
+            padding: 24px 20px;
+            margin-bottom: 16px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+        }
+
+        .section-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #2C1810;
+            margin-bottom: 16px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group:last-child {
+            margin-bottom: 0;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: 500;
+            color: #6B4423;
+            margin-bottom: 8px;
+        }
+
+        .input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 14px;
+            font-size: 16px;
+            color: #B8956A;
+            pointer-events: none;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px 14px 12px 40px;
+            border: 2px solid #F5F0E8;
+            border-radius: 12px;
+            font-size: 15px;
+            color: #2C1810;
+            background: #FEFAF5;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #FF8A3D;
+            background: white;
+            box-shadow: 0 4px 12px rgba(255, 138, 61, 0.1);
+        }
+
+        /* Settings Section */
+        .settings-section {
+            background: white;
+            border-radius: 20px;
+            padding: 8px;
+            margin-bottom: 16px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+        }
+
+        .settings-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 14px 12px;
+            cursor: pointer;
+            border-radius: 12px;
+            transition: all 0.2s ease;
+            text-decoration: none;
+        }
+
+        .settings-item:hover {
+            background: #FFF5EB;
+        }
+
+        .settings-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .icon-orange {
+            background: linear-gradient(135deg, #FFF0E0 0%, #FFE8D6 100%);
+        }
+
+        .icon-pink {
+            background: linear-gradient(135deg, #FFE8F0 0%, #FFD6E8 100%);
+        }
+
+        .icon-blue {
+            background: linear-gradient(135deg, #E8F4FF 0%, #D6EBFF 100%);
+        }
+
+        .settings-content {
+            flex-grow: 1;
+        }
+
+        .settings-title {
+            font-size: 15px;
+            font-weight: 600;
+            color: #2C1810;
+            margin-bottom: 2px;
+        }
+
+        .settings-subtitle {
+            font-size: 12px;
+            color: #B8956A;
+        }
+
+        .settings-arrow {
+            font-size: 16px;
+            color: #D4C4B0;
+        }
+
+        /* Button */
+        .button-container {
+            padding: 0 10px;
+            margin-top: 10px;
+        }
+
+        .primary-button {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, #FF8A3D 0%, #FF6040 100%);
+            border: none;
+            border-radius: 25px;
+            color: white;
+            font-size: 17px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 8px 24px rgba(255, 138, 61, 0.4);
+            transition: all 0.3s ease;
+            margin-bottom: 16px;
+        }
+
+        .primary-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 28px rgba(255, 138, 61, 0.5);
+        }
+
+        .logout-button {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            padding: 14px;
+            background: transparent;
+            border: none;
+            color: #FF6B6B;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 16px;
+            transition: all 0.2s ease;
+        }
+
+        .logout-button:hover {
+            background: #FFF5F5;
+        }
+
+        /* Responsive */
+        @media (max-width: 400px) {
+            .phone-frame {
+                width: 100%;
+                height: 100vh;
+                border-radius: 0;
+            }
+        }
+
+        /* Custom scrollbar */
+        .phone-frame::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .phone-frame::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .phone-frame::-webkit-scrollbar-thumb {
+            background: #FFD4B3;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="phone-frame">
+        <!-- Header -->
+        <div class="header">
+            <div class="back-button">←</div>
+            <div class="page-title">Mi perfil</div>
+        </div>
+
+        <!-- Profile Section -->
+        <div class="profile-section">
+            <div class="avatar-container">
+                <div class="avatar">MG</div>
+                <div class="avatar-edit">📷</div>
+            </div>
+            <div class="profile-name">María García</div>
+            <div class="profile-role">Estudiante de primer semestre</div>
+        </div>
+
+        <!-- Personal Information -->
+        <div class="form-section">
+            <div class="section-title">Información personal</div>
+            
+            <div class="form-group">
+                <label for="nombre">Nombre completo</label>
+                <div class="input-wrapper">
+                    <span class="input-icon">👤</span>
+                    <input type="text" id="nombre" value="María García López">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="programa">Programa académico</label>
+                <div class="input-wrapper">
+                    <span class="input-icon">🎓</span>
+                    <input type="text" id="programa" value="Ingeniería de Sistemas">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="correo">Correo institucional</label>
+                <div class="input-wrapper">
+                    <span class="input-icon">✉️</span>
+                    <input type="email" id="correo" value="maria.garcia@universidad.edu">
+                </div>
+            </div>
+        </div>
+
+        <!-- Configuration Section -->
+        <div class="settings-section">
+            <a href="#" class="settings-item">
+                <div class="settings-icon icon-orange">🔔</div>
+                <div class="settings-content">
+                    <div class="settings-title">Notificaciones</div>
+                    <div class="settings-subtitle">Gestiona tus alertas</div>
+                </div>
+                <div class="settings-arrow">›</div>
+            </a>
+
+            <a href="#" class="settings-item">
+                <div class="settings-icon icon-pink">🔒</div>
+                <div class="settings-content">
+                    <div class="settings-title">Privacidad y seguridad</div>
+                    <div class="settings-subtitle">Cambiar contraseña</div>
+                </div>
+                <div class="settings-arrow">›</div>
+            </a>
+
+            <a href="#" class="settings-item">
+                <div class="settings-icon icon-blue">❓</div>
+                <div class="settings-content">
+                    <div class="settings-title">Ayuda y soporte</div>
+                    <div class="settings-subtitle">Contacta con nosotros</div>
+                </div>
+                <div class="settings-arrow">›</div>
+            </a>
+        </div>
+
+        <!-- Buttons -->
+        <div class="button-container">
+            <button class="primary-button">Guardar cambios</button>
+            <button class="logout-button">
+                <span>🚪</span>
+                Cerrar sesión
+            </button>
+        </div>
+    </div>
+</body>
+</html>
